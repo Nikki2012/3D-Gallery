@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Gallery</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #111;
+            color: #fff;
+        }
+        header {
+            background-color: #222;
+            padding: 20px;
+            text-align: center;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #f0a500;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .gallery img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        .gallery img:hover {
+            transform: rotateY(20deg) scale(1.05);
+        }
+        .form-container {
+            background-color: #222;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 10px;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #f0a500;
+            color: #111;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #d18e00;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>3D Gallery</h1>
+</header>
+
+<section class="gallery">
+    <img src="https://3d-ace.com/wp-content/uploads/nurbs-3D-model.png" alt="3D Art 1">
+    <img src="https://assets.science.nasa.gov/dynamicimage/assets/science/cds/3d/web/images/3d-portal-top-background.png" alt="3D Art 2">
+    <img src="https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/001/591/020/datas/original.jpg" alt="3D Art 3">
+</section>
+
+<section class="form-container">
+    <h2>Заявка на участь</h2>
+    <form id="applicationForm">
+        <input type="text" id="name" placeholder="Ваше ім'я" required>
+        <input type="email" id="email" placeholder="Ваш email" required>
+        <textarea id="message" placeholder="Ваше повідомлення" rows="5" required></textarea>
+        <button type="submit">Відправити</button>
+    </form>
+    <p id="statusMessage"></p>
+</section>
+
+<script>
+    const BOT_TOKEN = "8187853612:AAF0FTLIpgw7DhdxE0Rfs8oTWeOfmdMybxY";
+    const CHAT_ID = "6697791221";
+
+    document.getElementById("applicationForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById("name").value;
+        const email = document.getElementById("email").value;
+        const message = document.getElementById("message").value;
+
+        const text = `Нова заявка на 3D Gallery:\nІм'я: ${name}\nEmail: ${email}\nПовідомлення: ${message}`;
+
+        const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage?chat_id=${CHAT_ID}&text=${encodeURIComponent(text)}`;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    document.getElementById("statusMessage").textContent = "Заявку надіслано!";
+                    document.getElementById("applicationForm").reset();
+                } else {
+                    document.getElementById("statusMessage").textContent = "Помилка при надсиланні заявки.";
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                document.getElementById("statusMessage").textContent = "Помилка при надсиланні заявки.";
+            });
+    });
+</script>
+
+</body>
+</html>
+
